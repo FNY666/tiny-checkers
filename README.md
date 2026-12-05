@@ -25,8 +25,12 @@ The engine is a plain alpha-beta search over bitboards:
 - **The search.** Negamax with a transposition table, killer moves, a
   history table and iterative deepening. The search goes on through every
   capture the rules force, so a leaf is never a position with a capture
-  to make. A move is chosen by a fixed **node budget**, never by the
-  clock: the trial is replayed and has to play the same moves.
+  to make. A move is chosen by a fixed **node budget** (16,000 nodes),
+  never by the clock: the trial is replayed and has to play the same
+  moves. The budget is also what the trial's 360 s of clock, shared by
+  all 24 games, has to cover: at 24,000 nodes a whole trial ran out of
+  clock and lost two games on time, at 16,000 it used 233 s and lost
+  none.
 - **The evaluation.** Material (a man 100, a king 130), the house's own
   piece-square tables, and a term that, as pieces come off, makes the
   side ahead in material more ahead.
