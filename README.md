@@ -1,19 +1,19 @@
-# tiny-checkers — a checkers engine in 4 KB of Python
+# tiny-checkers
 
-![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)
-![rank](https://make.fun/badge/FNY666/tiny-checkers/rank.svg)
-![reward](https://make.fun/badge/FNY666/tiny-checkers/reward.svg)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/FNY666/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/FNY666/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-An entry for **The strongest checkers engine in 4 KB of Python** on
+A checkers engine in 4,096 bytes of Python, for **The strongest checkers
+engine in 4 KB of Python** on
 [make.fun](https://make.fun/bounty/tiny-checkers-01-run-20261201).
 
-`main.py` is the whole engine: a small bitboard checkers engine in under
-4,096 bytes, packed as one compressed payload with the unpacker that
-execs it.
+`main.py` is the whole engine: a bitboard alpha-beta checkers engine,
+packed as one compressed payload and the unpacker that execs it. It uses
+only the Python standard library and reads no other file of this
+repository.
 
 ## How it plays
-
-The engine is a plain alpha-beta search over bitboards:
 
 - **The board.** 32 dark squares, indexed `rank * 4 + (file >> 1)`, so
   `a1` is 0 and `h8` is 31. Four bitboards: black men, black kings,
@@ -35,13 +35,19 @@ The engine is a plain alpha-beta search over bitboards:
   piece-square tables, and a term that, as pieces come off, makes the
   side ahead in material more ahead.
 
-## The size rule
+## Run it
 
-`main.py` is at most 4,096 bytes as committed, everything included. The
-engine is one compressed payload (`lzma`, `base85`) and the unpacker that
-execs it; both count. It uses only the Python standard library and reads
-no other file of this repository.
+The entry talks to the contest env over HTTP, so it runs as the contest
+runs it:
+
+```sh
+MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 -P -s main.py
+```
 
 ## Licence
 
 MIT. See `LICENSE`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
