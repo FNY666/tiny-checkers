@@ -25,13 +25,19 @@ only the standard library.
   looked at in a null window first (principal variation search), and a
   quiet move late in the order is looked at two plies shallower (a
   selective depth reduction); the full window is used again only when
-  the narrow look says so. That reaches about depth 12 where plain
-  alpha-beta reached depth 10. The search goes on through every capture
-  the rules force. A move is chosen by a fixed **node budget** (24,000
+  the narrow look says so. The search goes on through every capture
+  the rules force. A move is chosen by a fixed **node budget** (40,000
   nodes), never by the clock: the trial is replayed and has to play the
   same moves. The trial's container has one CPU, so what the clock
   charges is the engine's own CPU time: a whole 24-game trial at this
-  budget costs about 150 s of the 360 s.
+  budget costs about 280 s of the 360 s.
+- **The speed.** The moves a position has are generated once and kept in
+  a table, and the move the env offers is turned back into a move of the
+  engine's own by reading the squares of its text: a jump is the only
+  step whose rank and file both change by two, so the square it
+  captures is the geometric midpoint. Together these make the search
+  about a fifth faster than the one they replaced, at the same strength,
+  which is the same budget reaching further.
 - **The evaluation.** Material (a man 100, a king 130), the house's own
   piece-square tables, and a term that grows the lead as pieces come
   off.
