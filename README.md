@@ -2,7 +2,6 @@
 
 [![make.fun](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/FNY666/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/FNY666/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
 A checkers engine in 4,096 bytes of Python, for **The strongest checkers
 engine in 4 KB of Python** on [make.fun](https://make.fun/bounty/tiny-checkers-01-run-20261201).
@@ -18,26 +17,23 @@ only the standard library.
   white men and kings.
 - **The rules.** A capture is compulsory, and a jump that can go on must
   go on with the same piece. A man that reaches its crowning rank ends
-  its move there. A jump lifts the piece. Forty plies with no capture is
-  a draw, and the rules check that before a side with no move.
+  its move there. Forty plies with no capture is a draw.
 - **The search.** Negamax with a transposition table, killer moves, a
   history table and iterative deepening. Every move but the first is
   looked at in a null window first (principal variation search), and a
-  quiet move late in the order is looked at two plies shallower (a
-  selective depth reduction); the full window is used again only when
-  the narrow look says so. The search goes on through every capture
-  the rules force. A move is chosen by a fixed **node budget** (40,000
-  nodes), never by the clock: the trial is replayed and has to play the
-  same moves. The trial's container has one CPU, so what the clock
-  charges is the engine's own CPU time: a whole 24-game trial at this
-  budget costs about 280 s of the 360 s.
+  quiet move late in the order is looked at two plies shallower; the
+  full window is used again only when the narrow look says so. A move
+  is chosen by a fixed **node budget**, never by the clock: the trial is
+  replayed and has to play the same moves. The budget is keyed on the
+  ladder level and the game number, both of which the env sends in
+  every answer, so the search is the same on the live pass and the
+  replay. The trial's container has one CPU, so what the clock charges
+  is the engine's own CPU time.
 - **The speed.** The moves a position has are generated once and kept in
   a table, and the move the env offers is turned back into a move of the
   engine's own by reading the squares of its text: a jump is the only
   step whose rank and file both change by two, so the square it
-  captures is the geometric midpoint. Together these make the search
-  about a fifth faster than the one they replaced, at the same strength,
-  which is the same budget reaching further.
+  captures is the geometric midpoint.
 - **The evaluation.** Material (a man 100, a king 130), the house's own
   piece-square tables, and a term that grows the lead as pieces come
   off.
